@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Study Guide — a Worldwide Excellence Bridge product</title>
+<meta name="description" content="AI Study Guide, a Worldwide Excellence Bridge product by Rabikant Chaudhary, Bengaluru. Tell it your goal, it makes today's plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;color:#1d1a16;background:#f7f1e3;background-image:repeating-linear-gradient(transparent 0 31px,rgba(36,86,166,.13) 31px 32px)}
+a{color:#b42318}button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #2456a6;outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:rgba(247,241,227,.96);border-bottom:2px solid #1d1a16;padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:25px;white-space:nowrap}.logo span{color:#b42318}
+.logo small{display:block;font-family:Caveat,cursive;font-weight:700;font-size:17px;color:#2456a6;transform:rotate(-1deg)}
+.top nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:4px 0}.top nav::-webkit-scrollbar{display:none}
+.top a{color:#1d1a16;text-decoration:none;font-weight:700;white-space:nowrap}.top a:hover{text-decoration:underline wavy #b42318 2px}
+.wrap{max-width:1180px;margin:auto;padding:0 5vw}
+.hero{padding:44px 0 8px;display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:start}
+.hand{font-family:Caveat,cursive;font-size:29px;color:#2456a6;transform:rotate(-2deg);display:inline-block}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(42px,6.5vw,78px);line-height:1.02;margin:10px 0 14px;font-weight:900}
+h1 .u{background:linear-gradient(transparent 62%,#ffd23f 62% 92%,transparent 92%);padding:0 4px}
+h1 em{color:#b42318;font-style:normal}
+.lead{font-size:19px;line-height:1.65;max-width:34em}
+.lead b{background:#ffe9a8;padding:0 4px}
+.note{background:#fffdf6;border:1.5px solid #1d1a16;border-radius:4px 18px 6px 16px;padding:22px;box-shadow:5px 6px 0 rgba(29,26,22,.85);transform:rotate(.6deg)}
+.note:nth-child(even){transform:rotate(-.5deg)}
+.note h2{font-family:Fraunces,Georgia,serif;margin:0 0 6px;font-size:27px}
+.chapter{font-family:Caveat,cursive;color:#b42318;font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 6px;max-width:640px}
+.stat{text-align:center;padding:10px 4px;border-top:2px dashed #1d1a16}
+.stat b{font-family:Fraunces,Georgia,serif;font-size:38px;display:block;color:#b42318}
+.stat:nth-child(2) b{transform:rotate(-2deg)}.stat:nth-child(3) b{color:#2456a6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:26px 0 56px}
+label{font-weight:800;display:block;margin:15px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #1d1a16;border-radius:10px;background:#fffef9;min-height:48px}
+.btn{background:#ffd23f;border:2px solid #1d1a16;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 #1d1a16;margin:10px 6px 0 0;min-height:48px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1d1a16}
+.btn.red{background:#e5483c;color:#fff}.btn.dark{background:#1d1a16;color:#f7f1e3}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px dashed #b8ab90}
+.task input{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:#b42318;flex:none}
+.done{text-decoration:line-through;opacity:.55}
+.tag{background:#ffe9a8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;margin-left:auto;flex:none;transform:rotate(-1deg)}
+.progress{height:16px;border:2px solid #1d1a16;border-radius:99px;overflow:hidden;background:#fff}
+.bar{height:100%;width:0;background:repeating-linear-gradient(45deg,#ffd23f 0 10px,#f2b705 10px 20px);transition:width .4s}
+.timer{font-family:Fraunces,Georgia,serif;font-size:clamp(56px,10vw,84px);text-align:center;line-height:1.1}
+.center{text-align:center}
+.flash{min-height:180px;display:grid;place-items:center;text-align:center;font-size:25px;font-weight:800;background:#1d1a16;color:#f7f1e3;border-radius:6px 18px 8px 16px;padding:24px;cursor:pointer;transform:rotate(-.6deg)}
+.quizopt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:1.5px solid #1d1a16;border-radius:10px;background:#fffef9;cursor:pointer;min-height:48px}
+.quizopt.correct{background:#d3efc9}.quizopt.wrong{background:#f6cfc9}
+canvas{width:100%;height:auto;max-height:240px}
+.small{font-size:14px;opacity:.75;line-height:1.5}
+.wide{grid-column:1/-1}
+footer{border-top:2px solid #1d1a16;padding:30px 5vw 40px;text-align:center;line-height:1.8}
+footer .hand{transform:rotate(-1deg)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .top{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 5vw}
+ .top nav{width:100%}
+ .hero{padding-top:28px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat b{font-size:32px}
+ .btn{width:100%;margin-right:0}
+ .center .btn{width:auto;min-width:44%}
+ .note{padding:18px}
+ .flash{font-size:21px;min-height:150px}
+ .lead{font-size:17px}
+}
+@media(max-width:380px){h1{font-size:38px}.logo{font-size:22px}.center .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.btn{display:none}body{background:#fff}}
+</style><style>
+:root{--ink:#0b1220;--navy:#0e1a33;--blue:#155eef;--gold:#f5b301;--paper:#f6f8fc;--line:#d9e2f0}
+body{background:var(--paper);background-image:none;color:var(--ink);font-family:Archivo,system-ui,sans-serif}
+.top{background:rgba(11,18,32,.97);border-bottom:3px solid var(--gold);color:#fff;padding:14px 5vw}
+.top a{color:#dbe6f7}.top a:hover{color:var(--gold);text-decoration:none}
+.logo{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.5px}.logo span{color:var(--gold)}
+.logo small{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#9db4d4;transform:none;margin-top:3px}
+.hero{padding:54px 0 18px}
+.hand{font-family:Archivo,sans-serif;font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--blue);transform:none}
+.hand::before{content:"01 / ";color:var(--gold)}
+h1{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-2.5px;color:var(--ink)}
+h1 .u{background:linear-gradient(transparent 64%,rgba(245,179,1,.85) 64% 94%,transparent 94%)}
+h1 em{color:var(--blue)}
+.lead{color:#3d4c63}.lead b{background:#fff1c2;color:var(--ink)}
+.note{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;box-shadow:0 14px 34px rgba(14,26,51,.10);transform:none}
+.note:nth-child(even){transform:none}
+.hero .note{background:var(--navy);color:#eef3fb;border-color:var(--navy);border-top:4px solid var(--gold)}
+.hero .note h2{color:#fff}.hero .note .small{color:#b9c9e0}
+.note h2{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.5px}
+.chapter{font-family:Archivo,sans-serif;font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--blue)}
+.stats{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0}
+.stat{border-top:none}.stat b{font-family:Archivo,sans-serif;color:var(--ink);transform:none!important}
+.stat:nth-child(3) b{color:var(--blue)}
+input,select,textarea{border:1.5px solid #b9c9e0;border-radius:10px;background:#fbfcfe;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px solid rgba(21,94,239,.18)}
+.btn{background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+.btn.red{background:var(--blue);border-color:var(--navy);color:#fff;box-shadow:3px 3px 0 var(--navy)}
+.btn.dark{background:var(--navy);color:#fff}
+.task{border-bottom:1px solid #e6edf7}.task input{accent-color:var(--blue)}
+.tag{background:#e8f0fe;color:var(--blue);transform:none}
+.progress{border:2px solid var(--navy);background:#eef3fb}.bar{background:linear-gradient(90deg,var(--blue),var(--gold))}
+.timer{font-family:Archivo,sans-serif;font-weight:900;color:var(--navy)}
+.flash{background:var(--navy);color:#fff;border-radius:14px;transform:none;border-bottom:5px solid var(--gold)}
+.quizopt{border:1.5px solid #c7d5ea;border-radius:10px;background:#fff}
+.quizopt:hover{border-color:var(--blue)}
+footer{background:var(--ink);color:#c9d6ea;border-top:3px solid var(--gold)}
+footer a{color:var(--gold)}footer .hand{color:var(--gold);transform:none}
+a{color:var(--blue)}
+.webstrip{background:var(--navy);color:#dbe6f7;padding:12px 5vw;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;letter-spacing:.4px}
+.webstrip b{color:#fff}.webstrip span{color:var(--gold)}
+@media(max-width:640px){.webstrip{font-size:12px}.hero{padding-top:34px}}
+</style></head><body><div class='webstrip'><div><b>Worldwide Excellence Bridge</b> · AI Study Guide</div><div>36 Specialized Courses <span>·</span> 35-Hour Modules <span>·</span> Bagalagunte, Bengaluru</div></div>
+<header class="top">
+ <div class="logo">AI Study <span>Guide</span><small>a Worldwide Excellence Bridge product</small></div>
+ <nav><a href="#planner">My plan</a><a href="#tasks-sec">Today</a><a href="#focus">Focus</a><a href="#quiz">Quiz</a><a href="#progress">Progress</a><a href="https://rabikant-2279.github.io/portfolio/">My portfolio</a></nav>
+</header>
+
+<div class="wrap">
+<section class="hero">
+ <div>
+  <span class="hand">Bridging Potential. Building Excellence.</span>
+  <h1>Learn. Apply.<br><span class="u">Evolve daily.</span></h1>
+  <p class="lead">I'm Ravi. I teach coding in Bengaluru, and honestly, most students don't fail because the subject is hard. They fail because <b>nobody gave them a plan for today.</b> Pick your goal below, this page writes your daily plan, times your focus, and tests you a little. That's it. No confusion.</p>
+  <div class="stats">
+   <div class="stat"><b id="xp">0</b>points</div>
+   <div class="stat"><b id="level">1</b>level</div>
+   <div class="stat"><b id="streak">0</b>day streak</div>
+   <div class="stat"><b id="doneCount">0</b>tasks ticked</div>
+  </div>
+ </div>
+ <div class="note">
+  <span class="chapter">a note from me →</span>
+  <h2>Before you start</h2>
+  <p id="coach" style="font-size:18px;line-height:1.6">Choose your goal and make your plan. Small work daily beats one full panic day before the exam. I have seen this with my own students, again and again.</p>
+  <h3>How far you've come</h3>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="pct">nothing ticked yet — that's fine, start with one</p>
+  <button class="btn" onclick="exportPlan()">Copy my plan</button>
+  <button class="btn dark" onclick="window.print()">Print it / PDF</button>
+ </div>
+</section>
+
+<main class="grid">
+<section class="note" id="planner"><span class="chapter">chapter one</span><h2>Make my plan</h2>
+<label>Your name</label><input id="name" placeholder="write your name here">
+<label>Choose your course — all 36 Worldwide Excellence Bridge courses</label><select id="goal"><optgroup label="Technology (24 courses)"><option>Programming Languages (C, C++, Java, Python, R, .NET)</option><option>Data Structures &amp; Algorithms</option><option>Data Science &amp; Analytics</option><option>AI/ML, Generative AI &amp; Deep Learning</option><option>Cyber Security &amp; Network Security</option><option>Ethical Hacking &amp; Penetration Testing</option><option>Cloud Computing: Azure, AWS &amp; GCP</option><option>CCNA (Cisco Certified Network Associate)</option><option>IoT (Internet of Things)</option><option>Linux System Administration</option><option>Database Management Systems (RDBMS &amp; SQL)</option><option>App Development (Android &amp; iOS)</option><option>Game Development</option><option>Big Data &amp; Apache Hadoop</option><option>Angular &amp; Node.js Development</option><option>Docker &amp; Containerization</option><option>MongoDB &amp; NoSQL Databases</option><option>Web Development (HTML5, CSS3, JavaScript)</option><option>Full Stack MERN Development</option><option>Azure Cloud Networking</option><option>Control System Design with Simulink</option><option>SAP Enterprise Systems</option><option>DevOps &amp; CI/CD Automation</option><option>AutoCAD (2D &amp; 3D Computer-Aided Design)</option></optgroup><optgroup label="Business & Mgmt (12 courses)"><option>Adobe InDesign, Photoshop, Figma &amp; UI/UX</option><option>Advanced Microsoft Excel &amp; Analytics</option><option>Tally Prime &amp; Business Accounting</option><option>Forensic Accounting &amp; Fraud Examination</option><option>Digital Forensics &amp; Incident Investigation</option><option>Microsoft Office &amp; Modern Workplace Tools</option><option>Digital Marketing &amp; Growth Strategies</option><option>Logistics &amp; Supply Chain Management</option><option>Entrepreneurship &amp; Venture Building</option><option>HR Management &amp; Talent Strategy</option><option>Finance &amp; Marketing Specialization</option><option>Taxation &amp; Statutory Compliance</option></optgroup><optgroup label="Not in the list?"><option>Other course (write your own)</option></optgroup></select>
+<div id="otherBox" style="display:none"><label>Write your course name</label><input id="otherCourse" placeholder="e.g. Java Full Stack, Spoken English, NEET Physics"></div>
+<label>How many days will you give it?</label><select id="days"><option>30</option><option>60</option><option>90</option></select>
+<label>Hours you can honestly study daily</label><select id="hours"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+<label>Where are you right now?</label><select id="lvl"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+<button class="btn red" onclick="generate()">Write my plan</button>
+<p class="small">It saves in this browser itself. Come back tomorrow, your ticks will still be here.</p></section>
+
+<section class="note" id="tasks-sec"><span class="chapter">chapter two</span><h2>Today's work</h2>
+<div id="tasks"><p>Make your plan first — today's work will show up here.</p></div>
+<label>Add your own work</label><input id="custom" placeholder="e.g. revise yesterday's class notes">
+<button class="btn" onclick="addTask()">Add it</button></section>
+
+<section class="note" id="focus"><span class="chapter">chapter three</span><h2>Sit and focus</h2>
+<div class="timer" id="timer">25:00</div>
+<p class="center" id="mode">Phone on silent, keep it away. One topic only.</p>
+<div class="center">
+<button class="btn red" onclick="startTimer()">Start</button><button class="btn" onclick="pauseTimer()">Pause</button><button class="btn dark" onclick="resetTimer()">Reset</button><br>
+<button class="btn" onclick="setTimer(25)">25 min</button><button class="btn" onclick="setTimer(50)">50 min</button><button class="btn" onclick="setTimer(5)">5 min break</button>
+</div></section>
+
+<section class="note"><span class="chapter">chapter four</span><h2>Revise quickly</h2>
+<div class="flash" id="flash" onclick="flip()">Tap the card to flip it</div>
+<button class="btn" onclick="nextCard(-1)">← Back</button><button class="btn red" onclick="nextCard(1)">Next card →</button><span id="cardNo"></span>
+<p class="small">Say the answer in your head first. Then flip. That's how it stays in memory.</p></section>
+
+<section class="note" id="quiz"><span class="chapter">chapter five</span><h2>Small test</h2>
+<p id="q"></p><div id="opts"></div><p id="score"></p>
+<button class="btn" onclick="nextQ()">Next question</button></section>
+
+<section class="note" id="progress"><span class="chapter">chapter six</span><h2>Your progress</h2>
+<canvas id="chart" width="700" height="300"></canvas>
+<label>Write what you learned today</label>
+<textarea id="notes" rows="5" placeholder="in your own words — two lines is enough"></textarea>
+<button class="btn" onclick="saveNotes()">Save my notes</button></section>
+
+<section class="note wide"><span class="chapter">the full road</span><h2>Week by week</h2>
+<div id="roadmap"><p>Your full road will appear here after you make the plan.</p></div></section>
+</main>
+</div>
+
+<footer>
+<span class="hand">learn • build • grow — slowly, but daily</span><br>
+<b>AI Study Guide</b> — a Worldwide Excellence Bridge product, made by Rabikant Chaudhary, Bengaluru<br>
+<a href="https://www.worldwideexcellencebridge.me/courses">My training centre &amp; courses</a> ·
+<a href="https://www.youtube.com/@EXCELLENCEBRIDGE">YouTube</a> ·
+<a href="https://rabikant-2279.github.io/portfolio/">Portfolio</a> · +91 9031303022
+</footer>
+
+<script>
+const tracks={"Programming Languages (C, C++, Java, Python, R, .NET)": ["C basics", "C++ & OOP", "Java core", "Python core", "R for data", ".NET basics", "Memory & logic", "Mini projects", "Interview prep"], "Data Structures & Algorithms": ["Arrays & strings", "Hashing", "Stack & queue", "Linked list", "Trees", "Graphs", "Sorting & searching", "Dynamic programming", "Mock tests"], "Data Science & Analytics": ["Python for data", "Pandas & NumPy", "Statistics", "EDA", "Visualisation", "Power BI dashboards", "Predictive modelling", "Case studies", "Portfolio project"], "AI/ML, Generative AI & Deep Learning": ["Python refresher", "Machine learning basics", "Supervised learning", "Unsupervised learning", "Neural networks", "CNNs & RNNs", "Transformers & LLMs", "Generative AI apps", "AI project"], "Cyber Security & Network Security": ["Security basics", "Network protocols", "Firewalls", "IDS/IPS", "Cryptography", "Zero-trust & threat modelling", "Hardening", "Security lab", "Interview prep"], "Ethical Hacking & Penetration Testing": ["Kali Linux", "Recon & scanning", "OWASP Top 10", "Burp Suite", "Metasploit", "Web pentesting", "Network pentesting", "Reporting", "CTF practice"], "Cloud Computing: Azure, AWS & GCP": ["Cloud basics", "AWS core services", "Azure core services", "GCP core services", "Compute & storage", "Virtual networking", "IAM & security", "Serverless", "Cloud project"], "CCNA (Cisco Certified Network Associate)": ["Network basics", "IPv4 subnetting", "IPv6", "Switching & VLANs", "Inter-VLAN routing", "OSPF", "Network automation", "Labs", "Exam prep"], "IoT (Internet of Things)": ["Embedded C", "Arduino", "Raspberry Pi", "Sensors", "MQTT protocol", "HTTP & CoAP", "Cloud connectivity", "Smart device project", "Demo prep"], "Linux System Administration": ["Linux basics", "File permissions", "Users & groups", "Bash scripting", "Process management", "SSH", "Server setup", "Automation", "Interview prep"], "Database Management Systems (RDBMS & SQL)": ["Relational model", "MySQL basics", "Schema design", "Normalisation (3NF)", "Joins", "Subqueries", "Window functions", "PostgreSQL", "SQL project"], "App Development (Android & iOS)": ["Mobile UI basics", "Flutter", "React Native", "Kotlin basics", "State management", "Device APIs", "Cloud backend", "App project", "Publish prep"], "Game Development": ["Game loop", "Unity basics", "Unreal basics", "C# scripting", "2D game", "3D & physics", "Lighting & audio", "Game project", "Portfolio demo"], "Big Data & Apache Hadoop": ["Big data basics", "HDFS", "MapReduce", "Apache Spark", "Hive", "Data pipelines", "Spark SQL", "Big data project", "Interview prep"], "Angular & Node.js Development": ["TypeScript", "Angular components", "Angular routing & forms", "Node.js basics", "Express APIs", "REST design", "Database connect", "Full project", "Deployment"], "Docker & Containerization": ["Containers basics", "Docker images", "Dockerfile", "Volumes & networks", "Docker Compose", "Registries", "Multi-container app", "Optimisation", "Interview prep"], "MongoDB & NoSQL Databases": ["NoSQL basics", "Document model", "CRUD operations", "Indexing", "Aggregation pipeline", "Sharding", "Atlas cloud", "Project", "Interview prep"], "Web Development (HTML5, CSS3, JavaScript)": ["HTML5", "CSS3 & Tailwind", "Responsive design", "JavaScript ES6+", "DOM", "APIs & async JS", "Forms & validation", "Website project", "Deployment"], "Full Stack MERN Development": ["MongoDB", "Express.js", "React components", "React state", "Node.js APIs", "JWT authentication", "Full-stack project", "Deployment", "Interview prep"], "Azure Cloud Networking": ["Azure basics", "VNets & subnets", "VNet peering", "NSGs", "Azure Firewall", "Load balancers", "ExpressRoute", "Hybrid connectivity", "Labs"], "Control System Design with Simulink": ["MATLAB basics", "Simulink models", "Feedback control", "PID tuning", "Root locus", "Stability", "Simulation project", "Report", "Viva prep"], "SAP Enterprise Systems": ["ERP basics", "SAP navigation", "Master data", "FICO module", "MM module", "SD module", "Business workflows", "Case study", "Interview prep"], "DevOps & CI/CD Automation": ["Git & GitHub", "CI/CD basics", "GitHub Actions", "Jenkins", "Docker in DevOps", "Terraform", "Ansible", "Pipeline project", "Interview prep"], "AutoCAD (2D & 3D Computer-Aided Design)": ["AutoCAD basics", "2D drafting", "Layers & dimensioning", "Schematics", "3D modelling", "Blueprints", "Tolerancing", "Design project", "Portfolio"], "Adobe InDesign, Photoshop, Figma & UI/UX": ["Design basics", "Figma wireframes", "UI components", "Prototyping", "Photoshop", "InDesign", "User flows", "Design project", "Portfolio"], "Advanced Microsoft Excel & Analytics": ["Excel formulas", "XLOOKUP & INDEX/MATCH", "Dynamic arrays", "Pivot tables", "Power Query", "Dashboards", "Slicers", "Case studies", "Interview prep"], "Tally Prime & Business Accounting": ["Company setup", "Chart of accounts", "Voucher entries", "Inventory", "Invoicing", "GST returns", "Reports", "Practice set", "Interview prep"], "Forensic Accounting & Fraud Examination": ["Fraud basics", "Risk assessment", "Transaction tracing", "Statement analysis", "Asset misappropriation", "Audit documentation", "Legal compliance", "Case study", "Report writing"], "Digital Forensics & Incident Investigation": ["Forensics basics", "Evidence acquisition", "Chain of custody", "Disk imaging & hashing", "Windows artifacts", "Linux artifacts", "Memory forensics", "Case study", "Report writing"], "Microsoft Office & Modern Workplace Tools": ["Word documents", "PowerPoint design", "Excel essentials", "Teams", "SharePoint", "Presentations", "Collaboration", "Practice tasks", "Workplace project"], "Digital Marketing & Growth Strategies": ["Marketing basics", "SEO", "Google Ads", "Social media marketing", "Content strategy", "Analytics", "Campaign project", "Growth plan", "Portfolio"], "Logistics & Supply Chain Management": ["Supply chain basics", "Procurement", "Inventory optimisation", "Warehousing", "Freight", "Demand forecasting", "Distribution", "Case study", "Interview prep"], "Entrepreneurship & Venture Building": ["Idea validation", "Customer discovery", "Business model canvas", "Unit economics", "Financial projections", "Go-to-market", "Pitch deck", "Mentor review", "Launch plan"], "HR Management & Talent Strategy": ["HR basics", "Recruitment", "Talent retention", "Performance systems", "KPI design", "Labour law basics", "HR analytics", "Case study", "Interview prep"], "Finance & Marketing Specialization": ["Corporate finance", "Capital budgeting", "Valuation", "Market positioning", "Segmentation", "Consumer insights", "Strategy case", "Project", "Presentation"], "Taxation & Statutory Compliance": ["Income tax basics", "GST basics", "GSTR-1 filing", "GSTR-3B filing", "TDS/TCS", "Corporate tax planning", "Compliance calendar", "Practice returns", "Interview prep"]};
+let state=JSON.parse(localStorage.getItem('studyGuide')||'{"tasks":[],"xp":0,"streak":0,"last":"","notes":""}');
+function save(){localStorage.setItem('studyGuide',JSON.stringify(state));render()}
+function generate(){
+ let goal=document.getElementById('goal').value;if(goal.startsWith('Other course')){goal=document.getElementById('otherCourse').value.trim()||'My Course'}const days=+document.getElementById('days').value,hours=+document.getElementById('hours').value,name=document.getElementById('name').value.trim()||'friend';
+ const topics=tracks[goal]||['Basics & foundation','Core concepts','Guided practice','Important topics','Projects / assignments','Revision','Mock tests','Doubt clearing','Final project','Interview / exam prep'];state.tasks=[];state.goal=goal;
+ for(let d=1;d<=Math.min(days,14);d++){const t=topics[(d-1)%topics.length];
+  state.tasks.push({text:`Day ${d}: Learn ${t}`,tag:hours+'h',done:false});
+  state.tasks.push({text:`Day ${d}: Practice 5 questions on ${t}`,tag:'Practice',done:false});
+  if(d%3===0)state.tasks.push({text:`Day ${d}: Revise the last 3 days`,tag:'Revision',done:false});}
+ document.getElementById('coach').textContent=`Done, ${name}. Your ${days}-day ${goal} plan is written below. ${hours} hour(s) a day, honestly. Tick today's work, then close the book. Tomorrow we do the next page.`;
+ let html='';topics.forEach((t,i)=>{html+=`<div class="task"><b>Week ${i+1}</b><span>${t} — learn it, practice it, make one small example yourself.</span></div>`});
+ document.getElementById('roadmap').innerHTML=html;save();
+ document.getElementById('tasks-sec').scrollIntoView({behavior:'smooth'});
+}
+function render(){
+ const box=document.getElementById('tasks');
+ box.innerHTML=state.tasks.length?state.tasks.map((t,i)=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggle(${i})"><span class="${t.done?'done':''}">${t.text}</span><span class="tag">${t.tag||'Task'}</span></div>`).join(''):'<p>Make your plan first — today\'s work will show up here.</p>';
+ const done=state.tasks.filter(t=>t.done).length,pct=state.tasks.length?Math.round(done/state.tasks.length*100):0;
+ document.getElementById('bar').style.width=pct+'%';
+ document.getElementById('pct').textContent=state.tasks.length?pct+'% done — keep going, one tick at a time':'nothing ticked yet — that\'s fine, start with one';
+ document.getElementById('xp').textContent=state.xp;document.getElementById('level').textContent=1+Math.floor(state.xp/100);
+ document.getElementById('streak').textContent=state.streak;document.getElementById('doneCount').textContent=done;
+ document.getElementById('notes').value=state.notes||'';draw(done,state.tasks.length-done);
+}
+function toggle(i){state.tasks[i].done=!state.tasks[i].done;state.xp+=state.tasks[i].done?10:-10;
+ const today=new Date().toDateString();if(state.tasks[i].done&&state.last!==today){state.streak++;state.last=today}save()}
+function addTask(){const v=document.getElementById('custom').value.trim();if(!v)return;state.tasks.push({text:v,tag:'Mine',done:false});document.getElementById('custom').value='';save()}
+function saveNotes(){state.notes=document.getElementById('notes').value;save();alert('Saved. Good — writing it down is half the revision.')}
+function exportPlan(){const txt='My AI Study Guide plan\n'+state.tasks.map(t=>(t.done?'[x] ':'[ ] ')+t.text).join('\n');navigator.clipboard.writeText(txt);alert('Plan copied. Paste it anywhere you like.')}
+function draw(done,left){const c=document.getElementById('chart'),x=c.getContext('2d');x.clearRect(0,0,700,300);
+ x.fillStyle='#1d1a16';x.font='bold 24px Archivo';x.fillText('Done vs still left',20,35);
+ x.fillStyle='#2e9e5b';x.fillRect(80,300-Math.max(done*18,4),150,Math.max(done*18,4));
+ x.fillStyle='#e5483c';x.fillRect(360,300-Math.max(left*8,4),150,Math.max(left*8,4));
+ x.fillStyle='#1d1a16';x.fillText('Done: '+done,80,295);x.fillText('Left: '+left,360,295)}
+let secs=1500,int=null;
+function show(){document.getElementById('timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')}
+function setTimer(m){secs=m*60;pauseTimer();show();document.getElementById('mode').textContent=m===5?'Break. Stand up, drink water, look away from the screen.':'Phone on silent, keep it away. One topic only.'}
+function startTimer(){if(int)return;int=setInterval(()=>{if(secs>0){secs--;show()}else{pauseTimer();state.xp+=25;save();alert('Session done. +25 points. Take a small break now.')}},1000)}
+function pauseTimer(){clearInterval(int);int=null}function resetTimer(){setTimer(25)}
+const cards=[["What is a variable?","A named box that stores a value."],["What is OOP?","Organising code using objects and classes."],["What does a loop do?","It repeats work until a condition changes."],["What is an API?","A way for two software systems to talk to each other."],["Best revision trick?","Teach it to someone in simple words."]];
+let ci=0,front=true;
+function card(){document.getElementById('flash').textContent=front?cards[ci][0]:cards[ci][1];document.getElementById('cardNo').textContent=' '+(ci+1)+' / '+cards.length}
+function flip(){front=!front;card()}function nextCard(d){ci=(ci+d+cards.length)%cards.length;front=true;card()}
+const quiz=[["Which one stores many values together?",["Variable","Array","Comment"],1],["Which OOP pillar hides the data?",["Encapsulation","Looping","Printing"],0],["Best first step in coding?",["Memorise everything","Understand basics + practice","Skip projects"],1],["Git is used for?",["Version control","Cooking","Design only"],0]];
+let qi=0,score=0;
+function showQ(){document.getElementById('q').innerHTML='<b>'+quiz[qi][0]+'</b>';
+ document.getElementById('opts').innerHTML=quiz[qi][1].map((o,i)=>`<button class="quizopt" onclick="ans(${i},this)">${o}</button>`).join('');
+ document.getElementById('score').textContent='Score: '+score}
+function ans(i,el){if(i===quiz[qi][2]){el.classList.add('correct');score+=10;state.xp+=5}else el.classList.add('wrong');save();document.getElementById('score').textContent='Score: '+score}
+function nextQ(){qi=(qi+1)%quiz.length;showQ()}
+document.getElementById('goal').addEventListener('change',e=>{document.getElementById('otherBox').style.display=e.target.value.startsWith('Other course')?'block':'none'});render();card();showQ();show();
+</script></body></html>
