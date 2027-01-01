@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Study Guide — Your Personal Study Coach</title>
+<meta name="description" content="AI Study Guide by Rabikant Chaudhary, Worldwide Excellence Bridge. Plan, focus, revise and track your learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Archivo:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,sans-serif;background:#fff8ea;color:#172033}
+a{color:#b42318}button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:#172033;color:white;padding:14px 5vw;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-family:Fraunces,serif;font-size:28px}.logo span{color:#ffd23f}.top nav{display:flex;gap:18px;flex-wrap:wrap}.top a{color:white;text-decoration:none;font-weight:700}
+.hero{padding:54px 5vw 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;max-width:1280px;margin:auto}
+h1{font-family:Fraunces,serif;font-size:clamp(44px,7vw,88px);line-height:.95;margin:8px 0}h1 em{color:#b42318}
+.hand{font-family:Caveat,cursive;font-size:28px;color:#2456a6;transform:rotate(-2deg)}
+.card{background:white;border:2px solid #172033;border-radius:22px;padding:24px;box-shadow:7px 7px 0 #172033}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.stat{background:#172033;color:white;border-radius:18px;padding:18px}.stat b{font-size:32px;color:#ffd23f;display:block}
+.grid{max-width:1280px;margin:auto;padding:20px 5vw 60px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+label{font-weight:800;display:block;margin:14px 0 6px}input,select,textarea{width:100%;padding:13px;border:2px solid #172033;border-radius:12px;background:#fffdf7}
+.btn{background:#ffd23f;border:2px solid #172033;border-radius:999px;padding:13px 22px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #172033;margin:8px 6px 0 0}.btn.red{background:#ff6b5e;color:white}.btn.dark{background:#172033;color:white}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px;border-bottom:1px dashed #bbb}.task input{width:auto;margin-top:4px}.done{text-decoration:line-through;opacity:.55}.tag{background:#ffe9a8;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.progress{height:18px;border:2px solid #172033;border-radius:99px;overflow:hidden;background:white}.bar{height:100%;background:repeating-linear-gradient(45deg,#ffd23f 0 12px,#ffbf00 12px 24px);width:0;transition:.4s}
+.timer{font-family:Fraunces,serif;font-size:76px;text-align:center}.flash{min-height:190px;display:grid;place-items:center;text-align:center;font-size:26px;font-weight:800;background:#172033;color:white;border-radius:18px;padding:24px;cursor:pointer}
+.quizopt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:2px solid #172033;border-radius:12px;background:white;cursor:pointer}.quizopt.correct{background:#c8f7c5}.quizopt.wrong{background:#ffd2cc}
+canvas{width:100%;height:220px}.small{font-size:14px;opacity:.75}.wide{grid-column:1/-1}footer{background:#172033;color:white;padding:34px 5vw;text-align:center}
+@media(max-width:850px){.hero,.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.timer{font-size:58px}.top{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header class="top"><div class="logo">AI Study <span>Guide</span></div><nav><a href="#planner">Planner</a><a href="#focus">Focus</a><a href="#quiz">Quiz</a><a href="#progress">Progress</a><a href="https://rabikant-2279.github.io/portfolio/">Portfolio</a></nav></header>
+
+<section class="hero"><div><div class="hand">no confusion. just today's plan ↓</div>
+<h1>Study smart.<br><em>One day</em> at a time.</h1>
+<p style="font-size:20px;line-height:1.6">Tell AI Study Guide your goal. It builds your daily plan, keeps your focus timer, tests you with quizzes, revises with flashcards and shows exactly how far you have come.</p>
+<div class="stats"><div class="stat"><b id="xp">0</b>XP points</div><div class="stat"><b id="level">1</b>Your level</div><div class="stat"><b id="streak">0</b>Day streak</div><div class="stat"><b id="doneCount">0</b>Tasks done</div></div>
+</div>
+<div class="card"><h2>Today's coach note</h2><p id="coach" style="font-size:19px;line-height:1.6">Pick a goal and generate your plan. Small daily wins beat one big panic day.</p>
+<h3>Overall progress</h3><div class="progress"><div class="bar" id="bar"></div></div><p id="pct">0% complete</p>
+<button class="btn" onclick="exportPlan()">Copy my plan</button><button class="btn dark" onclick="window.print()">Print / PDF</button></div></section>
+
+<main class="grid">
+<section class="card" id="planner"><h2>1. Build my plan</h2>
+<label>Your name</label><input id="name" placeholder="e.g. Ravi">
+<label>Goal</label><select id="goal"><option>Learn Coding From Zero</option><option>Python Mastery</option><option>JavaScript + OOP</option><option>DSA for Placement</option><option>Artificial Intelligence</option><option>Web Development</option><option>Business Analytics</option></select>
+<label>Plan length</label><select id="days"><option>30</option><option>60</option><option>90</option></select>
+<label>Study hours per day</label><select id="hours"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+<label>Your level</label><select id="lvl"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+<button class="btn red" onclick="generate()">Generate my AI Study Guide</button>
+<p class="small">Your plan is saved in this browser automatically.</p></section>
+
+<section class="card"><h2>2. Today's tasks</h2><div id="tasks"><p>Generate a plan to see today's tasks.</p></div>
+<label>Add your own task</label><input id="custom" placeholder="Revise yesterday's notes"><button class="btn" onclick="addTask()">Add task</button></section>
+
+<section class="card" id="focus"><h2>3. Focus timer</h2><div class="timer" id="timer">25:00</div>
+<p style="text-align:center" id="mode">Focus time — phone away, one topic only.</p>
+<div style="text-align:center"><button class="btn red" onclick="startTimer()">Start</button><button class="btn" onclick="pauseTimer()">Pause</button><button class="btn dark" onclick="resetTimer()">Reset</button>
+<br><button class="btn" onclick="setTimer(25)">25 min</button><button class="btn" onclick="setTimer(50)">50 min</button><button class="btn" onclick="setTimer(5)">5 min break</button></div></section>
+
+<section class="card"><h2>4. Flashcards</h2><div class="flash" id="flash" onclick="flip()">Tap to flip</div>
+<button class="btn" onclick="nextCard(-1)">← Previous</button><button class="btn red" onclick="nextCard(1)">Next →</button><span id="cardNo"></span></section>
+
+<section class="card" id="quiz"><h2>5. Quick quiz</h2><p id="q"></p><div id="opts"></div><p id="score"></p>
+<button class="btn" onclick="nextQ()">Next question</button></section>
+
+<section class="card" id="progress"><h2>6. Your progress</h2><canvas id="chart" width="700" height="300"></canvas>
+<label>My notes</label><textarea id="notes" rows="5" placeholder="Write what you learned today..."></textarea>
+<button class="btn" onclick="saveNotes()">Save notes</button></section>
+
+<section class="card wide"><h2>Your full roadmap</h2><div id="roadmap"><p>Your week-by-week roadmap will appear here.</p></div></section>
+</main>
+<footer><b>AI Study Guide</b> by Rabikant Chaudhary · Founder, Worldwide Excellence Bridge, Bengaluru<br>
+<a style="color:#ffd23f" href="https://www.worldwideexcellencebridge.me/courses">Training centre courses</a> · <a style="color:#ffd23f" href="https://www.youtube.com/@EXCELLENCEBRIDGE">YouTube</a> · +91 9031303022</footer>
+
+<script>
+const tracks={
+"Learn Coding From Zero":["Computer basics","Variables","Conditions","Loops","Functions","Arrays","Strings","Problem solving","OOP basics","Projects","Git & GitHub","Placement prep"],
+"Python Mastery":["Variables & types","Loops","Functions","Lists & dicts","OOP","Files","APIs","Pandas","Projects","Interview prep"],
+"JavaScript + OOP":["Variables","Functions","Arrays","Objects","Classes","Inheritance","Encapsulation","Polymorphism","DOM","Projects"],
+"DSA for Placement":["Arrays","Strings","Hashing","Two pointers","Stack & queue","Linked list","Trees","Graphs","DP","Mock tests"],
+"Artificial Intelligence":["Python refresher","Maths basics","Data handling","Machine learning","Neural networks","LLMs","Prompting","AI projects","Portfolio"],
+"Web Development":["HTML","CSS","JavaScript","Responsive design","APIs","Backend basics","Database","Deployment","Projects"],
+"Business Analytics":["Excel","SQL","Python","Pandas","Charts","Dashboards","Statistics","Case studies","Projects"]};
+let state=JSON.parse(localStorage.getItem('studyGuide')||'{"tasks":[],"xp":0,"streak":0,"last":"","notes":""}');
+function save(){localStorage.setItem('studyGuide',JSON.stringify(state));render()}
+function generate(){
+ const goal=document.getElementById('goal').value,days=+document.getElementById('days').value,hours=+document.getElementById('hours').value,name=document.getElementById('name').value||'friend';
+ const topics=tracks[goal];state.tasks=[];state.goal=goal;
+ for(let d=1;d<=Math.min(days,14);d++){const t=topics[(d-1)%topics.length];
+  state.tasks.push({text:`Day ${d}: Learn ${t}`,tag:hours+'h',done:false});
+  state.tasks.push({text:`Day ${d}: Practice 5 questions on ${t}`,tag:'Practice',done:false});
+  if(d%3===0)state.tasks.push({text:`Day ${d}: Revise last 3 days`,tag:'Revision',done:false});}
+ document.getElementById('coach').textContent=`${name}, your ${days}-day ${goal} plan is ready. Study ${hours} hour(s) daily. Finish today, tick it off, repeat.`;
+ let html='';topics.forEach((t,i)=>{html+=`<div class="task"><b>Week ${i+1}</b><span>${t} — learn, practice, build one small example.</span></div>`});
+ document.getElementById('roadmap').innerHTML=html;save();
+}
+function render(){
+ const box=document.getElementById('tasks');
+ box.innerHTML=state.tasks.length?state.tasks.map((t,i)=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggle(${i})"><span class="${t.done?'done':''}">${t.text}</span><span class="tag">${t.tag||'Task'}</span></div>`).join(''):'<p>Generate a plan to see today\'s tasks.</p>';
+ const done=state.tasks.filter(t=>t.done).length,pct=state.tasks.length?Math.round(done/state.tasks.length*100):0;
+ document.getElementById('bar').style.width=pct+'%';document.getElementById('pct').textContent=pct+'% complete';
+ document.getElementById('xp').textContent=state.xp;document.getElementById('level').textContent=1+Math.floor(state.xp/100);
+ document.getElementById('streak').textContent=state.streak;document.getElementById('doneCount').textContent=done;
+ document.getElementById('notes').value=state.notes||'';draw(done,state.tasks.length-done);
+}
+function toggle(i){state.tasks[i].done=!state.tasks[i].done;state.xp+=state.tasks[i].done?10:-10;
+ const today=new Date().toDateString();if(state.tasks[i].done&&state.last!==today){state.streak++;state.last=today}save()}
+function addTask(){const v=document.getElementById('custom').value.trim();if(!v)return;state.tasks.push({text:v,tag:'Mine',done:false});document.getElementById('custom').value='';save()}
+function saveNotes(){state.notes=document.getElementById('notes').value;save();alert('Notes saved')}
+function exportPlan(){const txt='My AI Study Guide Plan\n'+state.tasks.map(t=>(t.done?'[x] ':'[ ] ')+t.text).join('\n');navigator.clipboard.writeText(txt);alert('Plan copied')}
+function draw(done,left){const c=document.getElementById('chart'),x=c.getContext('2d');x.clearRect(0,0,700,300);
+ x.fillStyle='#172033';x.font='bold 24px Archivo';x.fillText('Done vs Remaining',20,35);
+ x.fillStyle='#2e9e5b';x.fillRect(80,300-Math.max(done*18,4),150,Math.max(done*18,4));
+ x.fillStyle='#ff6b5e';x.fillRect(360,300-Math.max(left*8,4),150,Math.max(left*8,4));
+ x.fillStyle='#172033';x.fillText('Done: '+done,80,295);x.fillText('Left: '+left,360,295)}
+let secs=1500,int=null;
+function show(){document.getElementById('timer').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')}
+function setTimer(m){secs=m*60;pauseTimer();show();document.getElementById('mode').textContent=m===5?'Break time. Stretch, water, relax.':'Focus time — phone away, one topic only.'}
+function startTimer(){if(int)return;int=setInterval(()=>{if(secs>0){secs--;show()}else{pauseTimer();state.xp+=25;save();alert('Session complete! +25 XP')}},1000)}
+function pauseTimer(){clearInterval(int);int=null}function resetTimer(){setTimer(25)}
+const cards=[["What is a variable?","A named box that stores a value."],["What is OOP?","Organising code using objects and classes."],["What does a loop do?","Repeats work until a condition changes."],["What is an API?","A way for two software systems to talk."],["Best revision trick?","Teach it to someone in simple words."]];
+let ci=0,front=true;
+function card(){document.getElementById('flash').textContent=front?cards[ci][0]:cards[ci][1];document.getElementById('cardNo').textContent=' '+(ci+1)+' / '+cards.length}
+function flip(){front=!front;card()}function nextCard(d){ci=(ci+d+cards.length)%cards.length;front=true;card()}
+const quiz=[["Which is used to store many values?",["Variable","Array","Comment"],1],["OOP pillar that hides data?",["Encapsulation","Looping","Printing"],0],["Best first step in coding?",["Memorise everything","Understand basics + practice","Skip projects"],1],["Git is used for?",["Version control","Cooking","Design only"],0]];
+let qi=0,score=0;
+function showQ(){document.getElementById('q').innerHTML='<b>'+quiz[qi][0]+'</b>';
+ document.getElementById('opts').innerHTML=quiz[qi][1].map((o,i)=>`<button class="quizopt" onclick="ans(${i},this)">${o}</button>`).join('');
+ document.getElementById('score').textContent='Score: '+score}
+function ans(i,el){if(i===quiz[qi][2]){el.classList.add('correct');score+=10;state.xp+=5}else el.classList.add('wrong');save();document.getElementById('score').textContent='Score: '+score}
+function nextQ(){qi=(qi+1)%quiz.length;showQ()}
+render();card();showQ();show();
+</script></body></html>
