@@ -6,7 +6,7 @@ My students kept asking, "Sir, what do I study today?" So I made this page.
 You pick your goal, it writes your daily plan. Then you just do today's page.
 
 ## What it does
-- Makes a 30 / 60 / 90-day plan — Coding, Python, JavaScript + OOP, DSA, Artificial Intelligence, Web Development, Business Analytics
+- Makes a 30 / 60 / 90-day plan for all 36 Worldwide Excellence Bridge courses (Technology + Business & Management) — plus an "Other course" option where you write your own course name
 - Daily work list you can tick off, with points, level and streak (saved in your browser)
 - Focus timer — 25 / 50 minutes, plus a 5-minute break
 - Flashcards for quick revision
